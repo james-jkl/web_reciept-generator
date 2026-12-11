@@ -1,0 +1,234 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+  padding: 24px;
+}
+
+.app-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 820px) {
+  .app-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+  color: #0f172a;
+}
+
+h3 {
+  font-size: 0.95rem;
+  margin: 16px 0 8px;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field-spacer {
+  margin-top: 10px;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+input, select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.item-row {
+  display: grid;
+  grid-template-columns: 2.5fr 0.8fr 1fr auto;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 10px 14px;
+  transition: background 0.15s;
+}
+
+.btn-add {
+  background: #e2e8f0;
+  color: #0f172a;
+  margin-top: 4px;
+}
+
+.btn-add:hover {
+  background: #cbd5e1;
+}
+
+.btn-remove {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 8px 10px;
+}
+
+.btn-remove:hover {
+  background: #fecaca;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-print {
+  background: #2563eb;
+  color: #fff;
+  flex: 1;
+}
+
+.btn-print:hover {
+  background: #1d4ed8;
+}
+
+.btn-reset {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+}
+
+/* Receipt Preview Styling */
+.receipt-paper {
+  font-family: 'Courier New', Courier, monospace;
+  background: #fff;
+  border: 1px dashed #cbd5e1;
+  padding: 24px;
+  color: #111827;
+}
+
+.r-center {
+  text-align: center;
+}
+
+.r-biz-name {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.r-meta {
+  font-size: 0.85rem;
+  margin: 12px 0;
+  border-top: 1px dashed #94a3b8;
+  border-bottom: 1px dashed #94a3b8;
+  padding: 8px 0;
+}
+
+.r-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 0;
+  font-size: 0.9rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 0.9rem;
+}
+
+th {
+  text-align: left;
+  border-bottom: 1px dashed #94a3b8;
+  padding-bottom: 6px;
+}
+
+td {
+  padding: 6px 0;
+}
+
+.num {
+  text-align: right;
+}
+
+.r-totals {
+  border-top: 1px dashed #94a3b8;
+  padding-top: 8px;
+  margin-top: 8px;
+}
+
+.r-grand {
+  font-weight: bold;
+  font-size: 1.1rem;
+  border-top: 1px solid #111827;
+  padding-top: 6px;
+  margin-top: 6px;
+}
+
+.r-footer {
+  text-align: center;
+  font-size: 0.85rem;
+  margin-top: 20px;
+}
+
+/* Print Only the Receipt */
+@media print {
+  body {
+    background: #fff;
+    padding: 0;
+  }
+  .editor-panel {
+    display: none;
+  }
+  .app-container {
+    display: block;
+  }
+  .preview-panel {
+    box-shadow: none;
+    padding: 0;
+  }
+  .receipt-paper {
+    border: none;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+}
